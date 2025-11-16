@@ -1,4 +1,5 @@
-package main.java.edu.univ.erp.ui;
+package edu.univ.erp.ui;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -98,7 +99,7 @@ public class LoginUI extends JFrame {
         emailField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         emailField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
-                BorderFactory.createEmptyBorder(8, 10, 8, 10)
+                BorderFactory.createEmptyBorder(8, 10, 8, 10)   
         ));
         addPlaceholder(emailField, "Enter email");
         rightPanel.add(emailField, gbc);
