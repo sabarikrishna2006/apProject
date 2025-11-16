@@ -1,4 +1,4 @@
-package main.java.edu.univ.erp;
+package edu.univ.erp;
 
 public class main {
     public static void main(String[] args) {

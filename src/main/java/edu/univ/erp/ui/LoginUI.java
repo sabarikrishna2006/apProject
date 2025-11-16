@@ -20,29 +20,34 @@ public class LoginUI extends JFrame {
         // ===========================
         // LEFT SIDE - Image background
         // ===========================
-        // Try loading from classpath (works when packaging)
         java.net.URL imageUrl = getClass().getClassLoader().getResource("login_bg.jpg");
 
-        ImageIcon bgIcon;
+        ImageIcon bgIcon = null;
         if (imageUrl != null) {
             bgIcon = new ImageIcon(imageUrl);
         } else {
-            // Fallback: load directly from src if running locally
-            bgIcon = new ImageIcon("src/main/resources/login_bg.jpg");
+            java.io.File imageFile = new java.io.File("src/main/resources/login_bg.jpg");
+            if (imageFile.exists()) {
+                bgIcon = new ImageIcon(imageFile.getAbsolutePath());
+            } else {
+                System.err.println("Warning: Could not find login_bg.jpg");
+            }
         }
 
-        // Scale smoothly to fit panel size later
-        Image scaled = bgIcon.getImage().getScaledInstance(1000, 1000, Image.SCALE_SMOOTH);
-        bgIcon = new ImageIcon(scaled);
+        JLabel imageLabel;
+        if (bgIcon != null) {
+            Image scaled = bgIcon.getImage().getScaledInstance(1000, 1000, Image.SCALE_SMOOTH);
+            imageLabel = new JLabel(new ImageIcon(scaled));
+        } else {
+            imageLabel = new JLabel();
+            imageLabel.setOpaque(true);
+            imageLabel.setBackground(new Color(0, 90, 180));
+        }
 
-        bgIcon = new ImageIcon(scaled);
-
-        JLabel imageLabel = new JLabel(bgIcon);
         imageLabel.setLayout(new GridBagLayout());
 
-        // Add overlay text
         JPanel overlayPanel = new JPanel();
-        overlayPanel.setBackground(new Color(0, 0, 0, 80)); // semi-transparent dark overlay
+        overlayPanel.setBackground(new Color(0, 0, 0, 80));
         overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
 
@@ -78,7 +83,9 @@ public class LoginUI extends JFrame {
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
         rightPanel.add(title, gbc);
 
+        // ===========================
         // Email label + field
+        // ===========================
         gbc.gridwidth = 1;
         gbc.gridy = 1; gbc.gridx = 0;
         JLabel emailIcon = new JLabel("\uD83D\uDCE7"); // 📧 emoji
@@ -93,9 +100,12 @@ public class LoginUI extends JFrame {
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
                 BorderFactory.createEmptyBorder(8, 10, 8, 10)
         ));
+        addPlaceholder(emailField, "Enter email");
         rightPanel.add(emailField, gbc);
 
-        // Password label + field
+        // ===========================
+        // Password field
+        // ===========================
         gbc.gridy = 2; gbc.gridx = 0;
         JLabel lockIcon = new JLabel("\uD83D\uDD12"); // 🔒 emoji
         lockIcon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 18));
@@ -109,17 +119,23 @@ public class LoginUI extends JFrame {
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
                 BorderFactory.createEmptyBorder(8, 10, 8, 10)
         ));
+        addPasswordPlaceholder(passwordField, "Enter password");   // ✅ ADDED
         rightPanel.add(passwordField, gbc);
 
         // Forgot password
-        gbc.gridy = 3; gbc.gridx = 1; gbc.anchor = GridBagConstraints.EAST;
+        gbc.gridy = 3; gbc.gridx = 1;
+        gbc.anchor = GridBagConstraints.EAST;
         JLabel forgot = new JLabel("<html><a href='#'>Forgot password?</a></html>");
         forgot.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         forgot.setForeground(new Color(0, 90, 180));
         rightPanel.add(forgot, gbc);
 
+        // ===========================
         // Continue button
+        // ===========================
         gbc.gridy = 4; gbc.gridx = 0; gbc.gridwidth = 2;
+        gbc.insets = new Insets(12, 50, 10, 0); // move right 50px
+
         JButton loginBtn = new JButton("CONTINUE");
         loginBtn.setFont(new Font("Segoe UI", Font.BOLD, 16));
         loginBtn.setBackground(new Color(0, 120, 255));
@@ -145,4 +161,62 @@ public class LoginUI extends JFrame {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(LoginUI::new);
     }
+
+    // ===========================
+    // Placeholder helper
+    // ===========================
+    private void addPlaceholder(JTextField field, String placeholder) {
+        field.setText(placeholder);
+        field.setForeground(new Color(160, 160, 160));
+
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (field.getText().isEmpty()) {
+                    field.setText(placeholder);
+                    field.setForeground(new Color(160, 160, 160));
+                }
+            }
+        });
+    }
+
+    // ===========================
+    // Password placeholder helper
+    // ===========================
+    private void addPasswordPlaceholder(JPasswordField field, String placeholder) {
+        field.setEchoChar((char) 0);  // show text instead of bullets for placeholder
+        field.setText(placeholder);
+        field.setForeground(new Color(160, 160, 160));
+
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                String current = new String(field.getPassword());
+                if (current.equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                    field.setEchoChar('•'); // start masking when user types
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                String current = new String(field.getPassword());
+                if (current.isEmpty()) {
+                    field.setEchoChar((char) 0); // show text again
+                    field.setText(placeholder);
+                    field.setForeground(new Color(160, 160, 160));
+                }
+            }
+        });
+    }
+
 }
