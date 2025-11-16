@@ -1,4 +1,4 @@
-package edu.univ.erp.ui;
+package main.java.edu.univ.erp.ui;
 
 import javax.swing.*;
 import java.awt.*;

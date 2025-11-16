@@ -8,3 +8,4 @@ public class Main {
         SwingUtilities.invokeLater(LoginUI::new);
     }
 }
+}
