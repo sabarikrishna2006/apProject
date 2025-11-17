@@ -48,5 +48,9 @@ public class Student {
     public int getYear() {
         return year;
     }
+    @Override
+    public String toString() {
+        return "Student{rollNo='" + roll_no + "', program='" + program + "'}";
+    }
     
 }
