@@ -1,8 +1,6 @@
 package edu.univ.erp.ui;
 
-
 import com.formdev.flatlaf.FlatLightLaf;
-import com.formdev.flatlaf.FlatLightLaf;   
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -259,24 +257,43 @@ public class StudentDashboardUI extends JFrame {
         left.setLayout(new BorderLayout());
         left.setBorder(new EmptyBorder(0, 0, 0, 16));
 
-        // Fake "Statistics" card
+        // "Statistics" card
         JPanel statsCard = new JPanel(new BorderLayout());
         statsCard.setBackground(Color.WHITE);
         statsCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
                 new EmptyBorder(14, 16, 14, 16)
         ));
+        statsCard.setPreferredSize(new Dimension(0, 260)); // more height for charts
+
+        // Header row: title + sort
+        JPanel statsHeader = new JPanel(new BorderLayout());
+        statsHeader.setOpaque(false);
 
         JLabel statsTitle = new JLabel("Statistics");
         statsTitle.setFont(new Font("Segoe UI Semibold", Font.BOLD, 15));
         statsTitle.setForeground(new Color(60, 60, 60));
 
-        statsCard.add(statsTitle, BorderLayout.NORTH);
+        JLabel sortLabel = new JLabel("Sort by  Semester");
+        sortLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        sortLabel.setForeground(new Color(140, 140, 140));
+        sortLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
-        // Fake bar chart using simple panel with colored rectangles
-        statsCard.add(new MiniBarChartPanel(), BorderLayout.CENTER);
+        statsHeader.add(statsTitle, BorderLayout.WEST);
+        statsHeader.add(sortLabel, BorderLayout.EAST);
 
-        left.add(statsCard, BorderLayout.NORTH);
+        statsCard.add(statsHeader, BorderLayout.NORTH);
+
+        // Center: CGPA bar chart + Attendance donut
+        JPanel chartsRow = new JPanel(new GridLayout(1, 2, 16, 0));
+        chartsRow.setOpaque(false);
+        chartsRow.add(new CgpaBarChartPanel());
+        chartsRow.add(new AttendanceDonutPanel(0.75)); // 75% attendance (sample)
+
+        statsCard.add(chartsRow, BorderLayout.CENTER);
+
+        // put stats in CENTER so it gets more vertical room
+        left.add(statsCard, BorderLayout.CENTER);
 
         // Table for "Current Courses / Database"
         JPanel tableCard = new JPanel(new BorderLayout());
@@ -285,7 +302,7 @@ public class StudentDashboardUI extends JFrame {
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
                 new EmptyBorder(10, 16, 16, 16)
         ));
-        tableCard.setPreferredSize(new Dimension(0, 230));
+        tableCard.setPreferredSize(new Dimension(0, 220)); // fixed bottom height
 
         JLabel tblTitle = new JLabel("Current Registrations");
         tblTitle.setFont(new Font("Segoe UI Semibold", Font.BOLD, 15));
@@ -311,7 +328,7 @@ public class StudentDashboardUI extends JFrame {
         scroll.setBorder(BorderFactory.createEmptyBorder());
         tableCard.add(scroll, BorderLayout.CENTER);
 
-        left.add(tableCard, BorderLayout.CENTER);
+        left.add(tableCard, BorderLayout.SOUTH);
 
         return left;
     }
@@ -402,14 +419,17 @@ public class StudentDashboardUI extends JFrame {
     }
 
     // ===========================
-    // SIMPLE BAR "CHART" PANEL
+    // CGPA BAR CHART PANEL
     // ===========================
-    private static class MiniBarChartPanel extends JPanel {
-        private final int[] values = {4, 6, 8, 7, 5};  // fake values
+    private static class CgpaBarChartPanel extends JPanel {
 
-        public MiniBarChartPanel() {
-            setPreferredSize(new Dimension(0, 150));
+        // fake SGPA values per semester (0–10 scale)
+        private final double[] sgpaValues = {7.2, 7.8, 8.3, 8.7};
+        private final String[] labels = {"Sem 1", "Sem 2", "Sem 3", "Sem 4"};
+
+        public CgpaBarChartPanel() {
             setOpaque(false);
+            setPreferredSize(new Dimension(0, 200));
         }
 
         @Override
@@ -420,19 +440,109 @@ public class StudentDashboardUI extends JFrame {
 
             int w = getWidth();
             int h = getHeight();
-            int barWidth = w / (values.length * 2);
-            int maxVal = 10;
+            int padding = 25;
+            int baseY = h - padding - 15; // room for labels
 
-            int x = barWidth / 2;
-            for (int v : values) {
-                int barHeight = (int) ((v / (double) maxVal) * (h - 20));
-                int y = h - barHeight - 10;
+            double maxVal = 10.0; // SGPA max
+            int barCount = sgpaValues.length;
+            int barWidth = (w - 2 * padding) / (barCount * 2);
 
-                g2.setColor(new Color(0, 120, 255, 180));
-                g2.fillRoundRect(x, y, barWidth, barHeight, 8, 8);
+            // axis line
+            g2.setColor(new Color(230, 230, 230));
+            g2.drawLine(padding, baseY, w - padding, baseY);
+
+            int x = padding + barWidth / 2;
+            for (int i = 0; i < barCount; i++) {
+                double v = sgpaValues[i];
+                int barHeight = (int) ((v / maxVal) * (h - 3 * padding));
+                int y = baseY - barHeight;
+
+                // color: highlight last semester slightly stronger
+                if (i == barCount - 1) {
+                    g2.setColor(new Color(0, 120, 255));
+                } else {
+                    g2.setColor(new Color(102, 178, 255));
+                }
+
+                g2.fillRoundRect(x, y, barWidth, barHeight, 10, 10);
+
+                // SGPA value above bar
+                g2.setColor(new Color(80, 80, 80));
+                String valueText = String.format("%.1f", v);
+                FontMetrics fmVal = g2.getFontMetrics();
+                int valueW = fmVal.stringWidth(valueText);
+                g2.drawString(valueText, x + (barWidth - valueW) / 2, y - 4);
+
+                // label beneath bar (Sem 1, Sem 2...)
+                g2.setColor(new Color(120, 120, 120));
+                String label = labels[i];
+                FontMetrics fm = g2.getFontMetrics();
+                int labelW = fm.stringWidth(label);
+                g2.drawString(label, x + (barWidth - labelW) / 2, baseY + fm.getAscent() + 2);
 
                 x += barWidth * 2;
             }
+
+            g2.dispose();
+        }
+    }
+
+    // ===========================
+    // ATTENDANCE DONUT CHART PANEL
+    // ===========================
+    private static class AttendanceDonutPanel extends JPanel {
+
+        private final double attendanceFraction; // 0.0–1.0
+
+        public AttendanceDonutPanel(double attendanceFraction) {
+            this.attendanceFraction = attendanceFraction;
+            setOpaque(false);
+            setPreferredSize(new Dimension(0, 200));
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            int w = getWidth();
+            int h = getHeight();
+            int size = Math.min(w, h) - 20;
+            int x = (w - size) / 2;
+            int y = (h - size) / 2;
+
+            // background circle (remaining)
+            g2.setColor(new Color(225, 235, 255));
+            g2.fillOval(x, y, size, size);
+
+            // attendance arc
+            int angle = (int) Math.round(360 * attendanceFraction);
+            g2.setColor(new Color(0, 120, 255));
+            g2.fillArc(x, y, size, size, 90, -angle);
+
+            // inner white circle to create donut (thicker ring now)
+            int innerSize = (int) (size * 0.55);
+            int innerX = x + (size - innerSize) / 2;
+            int innerY = y + (size - innerSize) / 2;
+            g2.setColor(Color.WHITE);
+            g2.fillOval(innerX, innerY, innerSize, innerSize);
+
+            // percentage text
+            String percentText = (int) Math.round(attendanceFraction * 100) + "%";
+            g2.setColor(new Color(40, 40, 40));
+            g2.setFont(new Font("Segoe UI Semibold", Font.BOLD, 18));
+            FontMetrics fm = g2.getFontMetrics();
+            int textW = fm.stringWidth(percentText);
+            int textH = fm.getAscent();
+            g2.drawString(percentText, w / 2 - textW / 2, h / 2 + textH / 2 - 4);
+
+            // caption
+            g2.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+            String caption = "Attendance";
+            int capW = g2.getFontMetrics().stringWidth(caption);
+            g2.setColor(new Color(120, 120, 120));
+            g2.drawString(caption, w / 2 - capW / 2, y + size + 18);
 
             g2.dispose();
         }
