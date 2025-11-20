@@ -5,11 +5,26 @@ import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 
 public class StudentDashboardUI extends JFrame {
 
     private final String studentName;
+
+    // Card layout for center content
+    private CardLayout cardLayout;
+    private JPanel contentPanel;
+
+    // Header title ("Dashboard", "Course Catalog", ...)
+    private JLabel headerTitle;
+
+    // Sidebar buttons (so we can highlight the selected one)
+    private JButton dashboardBtn;
+    private JButton catalogBtn;
+    private JButton registrationsBtn;
+    private JButton timetableBtn;
+    private JButton gradesBtn;
 
     public StudentDashboardUI(String studentName) {
         this.studentName = studentName;
@@ -63,15 +78,21 @@ public class StudentDashboardUI extends JFrame {
         navPanel.setLayout(new BoxLayout(navPanel, BoxLayout.Y_AXIS));
         navPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
-        navPanel.add(createSidebarButton("▣  Dashboard", true));
-        navPanel.add(createSidebarButton("📚  Course Catalog", false));
-        navPanel.add(createSidebarButton("📝  My Registrations", false));
-        navPanel.add(createSidebarButton("🗓  Timetable", false));
-        navPanel.add(createSidebarButton("📊  Grades & Transcript", false));
+        dashboardBtn = createSidebarButton("▣  Dashboard", "DASHBOARD", true);
+        catalogBtn = createSidebarButton("📚  Course Catalog", "CATALOG", false);
+        registrationsBtn = createSidebarButton("📝  My Registrations", "REGISTRATIONS", false);
+        timetableBtn = createSidebarButton("🗓  Timetable", "TIMETABLE", false);
+        gradesBtn = createSidebarButton("📊  Grades & Transcript", "GRADES", false);
+
+        navPanel.add(dashboardBtn);
+        navPanel.add(catalogBtn);
+        navPanel.add(registrationsBtn);
+        navPanel.add(timetableBtn);
+        navPanel.add(gradesBtn);
 
         sidebar.add(navPanel, BorderLayout.CENTER);
 
-        // Bottom: simple logout/info
+        // Bottom: Logout
         JPanel bottom = new JPanel(new BorderLayout());
         bottom.setBackground(Color.WHITE);
         bottom.setBorder(new EmptyBorder(10, 20, 20, 20));
@@ -94,12 +115,11 @@ public class StudentDashboardUI extends JFrame {
         });
 
         bottom.add(logoutBtn, BorderLayout.CENTER);
-
         sidebar.add(bottom, BorderLayout.SOUTH);
         return sidebar;
     }
 
-    private JButton createSidebarButton(String text, boolean selected) {
+    private JButton createSidebarButton(String text, String cardName, boolean selected) {
         JButton btn = new JButton(text);
         btn.setHorizontalAlignment(SwingConstants.LEFT);
         btn.setBorderPainted(false);
@@ -108,6 +128,17 @@ public class StudentDashboardUI extends JFrame {
         btn.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         btn.setMargin(new Insets(8, 14, 8, 10));
 
+        setSidebarSelectedStyle(btn, selected);
+
+        btn.addActionListener(e -> {
+            switchCard(cardName);
+            updateSidebarSelection(btn);
+        });
+
+        return btn;
+    }
+
+    private void setSidebarSelectedStyle(JButton btn, boolean selected) {
         if (selected) {
             btn.setBackground(new Color(230, 242, 255));      // light blue
             btn.setForeground(new Color(0, 90, 180));         // main blue
@@ -115,8 +146,15 @@ public class StudentDashboardUI extends JFrame {
             btn.setBackground(Color.WHITE);
             btn.setForeground(new Color(70, 70, 70));
         }
+    }
 
-        return btn;
+    private void updateSidebarSelection(JButton active) {
+        JButton[] all = {dashboardBtn, catalogBtn, registrationsBtn, timetableBtn, gradesBtn};
+        for (JButton b : all) {
+            if (b != null) {
+                setSidebarSelectedStyle(b, b == active);
+            }
+        }
     }
 
     private void styleFlatButton(JButton btn) {
@@ -140,11 +178,11 @@ public class StudentDashboardUI extends JFrame {
         header.setBackground(Color.WHITE);
         header.setBorder(new EmptyBorder(15, 20, 10, 20));
 
-        JLabel title = new JLabel("Dashboard");
-        title.setFont(new Font("Segoe UI Semibold", Font.BOLD, 22));
-        title.setForeground(new Color(50, 50, 50));
+        headerTitle = new JLabel("Dashboard");
+        headerTitle.setFont(new Font("Segoe UI Semibold", Font.BOLD, 22));
+        headerTitle.setForeground(new Color(50, 50, 50));
 
-        header.add(title, BorderLayout.WEST);
+        header.add(headerTitle, BorderLayout.WEST);
 
         // Right side: search + avatar
         JPanel rightHeader = new JPanel();
@@ -188,22 +226,59 @@ public class StudentDashboardUI extends JFrame {
 
         main.add(header, BorderLayout.NORTH);
 
-        // Center content (cards + tables/side column)
-        JPanel center = new JPanel(new BorderLayout());
-        center.setBorder(new EmptyBorder(0, 20, 20, 20));
-        center.setBackground(new Color(248, 249, 251));
+        // Center: card layout with all pages
+        cardLayout = new CardLayout();
+        contentPanel = new JPanel(cardLayout);
+        contentPanel.setBackground(new Color(248, 249, 251));
 
-        center.add(createTopMetricRow(), BorderLayout.NORTH);
-        center.add(createBottomContent(), BorderLayout.CENTER);
+        // Add all "pages"
+        contentPanel.add(createDashboardPanel(), "DASHBOARD");
+        contentPanel.add(new CourseCatalogPanel(), "CATALOG");
+        contentPanel.add(new MyRegistrationsPanel(), "REGISTRATIONS");
+        contentPanel.add(new TimetablePanel(), "TIMETABLE");
+        contentPanel.add(new GradesPanel(), "GRADES");
 
-        main.add(center, BorderLayout.CENTER);
-
+        main.add(contentPanel, BorderLayout.CENTER);
         return main;
     }
 
+    private void switchCard(String cardName) {
+        cardLayout.show(contentPanel, cardName);
+
+        // Update title text
+        switch (cardName) {
+            case "DASHBOARD":
+                headerTitle.setText("Dashboard");
+                break;
+            case "CATALOG":
+                headerTitle.setText("Course Catalog");
+                break;
+            case "REGISTRATIONS":
+                headerTitle.setText("My Registrations");
+                break;
+            case "TIMETABLE":
+                headerTitle.setText("Timetable");
+                break;
+            case "GRADES":
+                headerTitle.setText("Grades & Transcript");
+                break;
+        }
+    }
+
     // ===========================
-    // TOP METRIC CARDS
+    // DASHBOARD CONTENT
     // ===========================
+    private JPanel createDashboardPanel() {
+        JPanel dashboard = new JPanel(new BorderLayout());
+        dashboard.setBackground(new Color(248, 249, 251));
+        dashboard.setBorder(new EmptyBorder(0, 20, 20, 20));
+
+        dashboard.add(createTopMetricRow(), BorderLayout.NORTH);
+        dashboard.add(createBottomContent(), BorderLayout.CENTER);
+
+        return dashboard;
+    }
+
     private JPanel createTopMetricRow() {
         JPanel row = new JPanel(new GridLayout(1, 4, 16, 0));
         row.setOpaque(false);
@@ -236,16 +311,11 @@ public class StudentDashboardUI extends JFrame {
         return card;
     }
 
-    // ===========================
-    // BOTTOM CONTENT (LEFT + RIGHT)
-    // ===========================
     private JPanel createBottomContent() {
         JPanel bottom = new JPanel(new BorderLayout());
         bottom.setOpaque(false);
 
-        // Left: statistics + current registrations
         bottom.add(createLeftStatsSection(), BorderLayout.CENTER);
-        // Right: mini calendar + notices
         bottom.add(createRightSideColumn(), BorderLayout.EAST);
 
         return bottom;
@@ -257,16 +327,15 @@ public class StudentDashboardUI extends JFrame {
         left.setLayout(new BorderLayout());
         left.setBorder(new EmptyBorder(0, 0, 0, 16));
 
-        // "Statistics" card
+        // Statistics card
         JPanel statsCard = new JPanel(new BorderLayout());
         statsCard.setBackground(Color.WHITE);
         statsCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
                 new EmptyBorder(14, 16, 14, 16)
         ));
-        statsCard.setPreferredSize(new Dimension(0, 260)); // more height for charts
+        statsCard.setPreferredSize(new Dimension(0, 260));
 
-        // Header row: title + sort
         JPanel statsHeader = new JPanel(new BorderLayout());
         statsHeader.setOpaque(false);
 
@@ -281,28 +350,24 @@ public class StudentDashboardUI extends JFrame {
 
         statsHeader.add(statsTitle, BorderLayout.WEST);
         statsHeader.add(sortLabel, BorderLayout.EAST);
-
         statsCard.add(statsHeader, BorderLayout.NORTH);
 
-        // Center: CGPA bar chart + Attendance donut
         JPanel chartsRow = new JPanel(new GridLayout(1, 2, 16, 0));
         chartsRow.setOpaque(false);
         chartsRow.add(new CgpaBarChartPanel());
-        chartsRow.add(new AttendanceDonutPanel(0.75)); // 75% attendance (sample)
+        chartsRow.add(new AttendanceDonutPanel(0.75));
 
         statsCard.add(chartsRow, BorderLayout.CENTER);
-
-        // put stats in CENTER so it gets more vertical room
         left.add(statsCard, BorderLayout.CENTER);
 
-        // Table for "Current Courses / Database"
+        // Current Registrations table
         JPanel tableCard = new JPanel(new BorderLayout());
         tableCard.setBackground(Color.WHITE);
         tableCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
                 new EmptyBorder(10, 16, 16, 16)
         ));
-        tableCard.setPreferredSize(new Dimension(0, 220)); // fixed bottom height
+        tableCard.setPreferredSize(new Dimension(0, 220));
 
         JLabel tblTitle = new JLabel("Current Registrations");
         tblTitle.setFont(new Font("Segoe UI Semibold", Font.BOLD, 15));
@@ -314,18 +379,18 @@ public class StudentDashboardUI extends JFrame {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
 
-        // SAMPLE ROWS – later load from DB
         model.addRow(new Object[]{"CSE101 - Intro to Programming", "A1", "Dr. Sharma", "Registered"});
         model.addRow(new Object[]{"MTH102 - Calculus II", "B2", "Dr. Gupta", "Registered"});
         model.addRow(new Object[]{"HSS201 - Psychology", "C1", "Dr. Rao", "Waitlisted"});
 
         JTable table = new JTable(model);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-        table.setRowHeight(22);
+
+        // apply consistent styling (center aligned, light blue bg, spacing)
+        styleTable(table);
 
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createEmptyBorder());
+        scroll.getViewport().setBackground(new Color(248, 249, 251));
         tableCard.add(scroll, BorderLayout.CENTER);
 
         left.add(tableCard, BorderLayout.SOUTH);
@@ -339,7 +404,7 @@ public class StudentDashboardUI extends JFrame {
         right.setPreferredSize(new Dimension(260, 0));
         right.setLayout(new BoxLayout(right, BoxLayout.Y_AXIS));
 
-        // Mini calendar card (fake)
+        // This Week
         JPanel calendarCard = new JPanel();
         calendarCard.setBackground(Color.WHITE);
         calendarCard.setBorder(BorderFactory.createCompoundBorder(
@@ -358,13 +423,12 @@ public class StudentDashboardUI extends JFrame {
         calendarFake.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         calendarFake.setForeground(new Color(90, 90, 90));
         calendarFake.setBorder(new EmptyBorder(8, 0, 4, 0));
-
         calendarCard.add(calendarFake, BorderLayout.CENTER);
 
         right.add(calendarCard);
         right.add(Box.createVerticalStrut(12));
 
-        // Notice board card
+        // Notice board
         JPanel noticesCard = new JPanel();
         noticesCard.setBackground(Color.WHITE);
         noticesCard.setBorder(BorderFactory.createCompoundBorder(
@@ -392,7 +456,6 @@ public class StudentDashboardUI extends JFrame {
         noticeScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
         noticesCard.add(noticeScroll, BorderLayout.CENTER);
-
         right.add(noticesCard);
 
         return right;
@@ -423,7 +486,6 @@ public class StudentDashboardUI extends JFrame {
     // ===========================
     private static class CgpaBarChartPanel extends JPanel {
 
-        // fake SGPA values per semester (0–10 scale)
         private final double[] sgpaValues = {7.2, 7.8, 8.3, 8.7};
         private final String[] labels = {"Sem 1", "Sem 2", "Sem 3", "Sem 4"};
 
@@ -441,13 +503,12 @@ public class StudentDashboardUI extends JFrame {
             int w = getWidth();
             int h = getHeight();
             int padding = 25;
-            int baseY = h - padding - 15; // room for labels
+            int baseY = h - padding - 15;
 
-            double maxVal = 10.0; // SGPA max
+            double maxVal = 10.0;
             int barCount = sgpaValues.length;
             int barWidth = (w - 2 * padding) / (barCount * 2);
 
-            // axis line
             g2.setColor(new Color(230, 230, 230));
             g2.drawLine(padding, baseY, w - padding, baseY);
 
@@ -457,7 +518,6 @@ public class StudentDashboardUI extends JFrame {
                 int barHeight = (int) ((v / maxVal) * (h - 3 * padding));
                 int y = baseY - barHeight;
 
-                // color: highlight last semester slightly stronger
                 if (i == barCount - 1) {
                     g2.setColor(new Color(0, 120, 255));
                 } else {
@@ -466,14 +526,12 @@ public class StudentDashboardUI extends JFrame {
 
                 g2.fillRoundRect(x, y, barWidth, barHeight, 10, 10);
 
-                // SGPA value above bar
                 g2.setColor(new Color(80, 80, 80));
                 String valueText = String.format("%.1f", v);
                 FontMetrics fmVal = g2.getFontMetrics();
                 int valueW = fmVal.stringWidth(valueText);
                 g2.drawString(valueText, x + (barWidth - valueW) / 2, y - 4);
 
-                // label beneath bar (Sem 1, Sem 2...)
                 g2.setColor(new Color(120, 120, 120));
                 String label = labels[i];
                 FontMetrics fm = g2.getFontMetrics();
@@ -492,7 +550,7 @@ public class StudentDashboardUI extends JFrame {
     // ===========================
     private static class AttendanceDonutPanel extends JPanel {
 
-        private final double attendanceFraction; // 0.0–1.0
+        private final double attendanceFraction;
 
         public AttendanceDonutPanel(double attendanceFraction) {
             this.attendanceFraction = attendanceFraction;
@@ -512,23 +570,19 @@ public class StudentDashboardUI extends JFrame {
             int x = (w - size) / 2;
             int y = (h - size) / 2;
 
-            // background circle (remaining)
             g2.setColor(new Color(225, 235, 255));
             g2.fillOval(x, y, size, size);
 
-            // attendance arc
             int angle = (int) Math.round(360 * attendanceFraction);
             g2.setColor(new Color(0, 120, 255));
             g2.fillArc(x, y, size, size, 90, -angle);
 
-            // inner white circle to create donut (thicker ring now)
             int innerSize = (int) (size * 0.55);
             int innerX = x + (size - innerSize) / 2;
             int innerY = y + (size - innerSize) / 2;
             g2.setColor(Color.WHITE);
             g2.fillOval(innerX, innerY, innerSize, innerSize);
 
-            // percentage text
             String percentText = (int) Math.round(attendanceFraction * 100) + "%";
             g2.setColor(new Color(40, 40, 40));
             g2.setFont(new Font("Segoe UI Semibold", Font.BOLD, 18));
@@ -537,7 +591,6 @@ public class StudentDashboardUI extends JFrame {
             int textH = fm.getAscent();
             g2.drawString(percentText, w / 2 - textW / 2, h / 2 + textH / 2 - 4);
 
-            // caption
             g2.setFont(new Font("Segoe UI", Font.PLAIN, 12));
             String caption = "Attendance";
             int capW = g2.getFontMetrics().stringWidth(caption);
@@ -548,12 +601,50 @@ public class StudentDashboardUI extends JFrame {
         }
     }
 
+    /**
+     * Table styling helper used in-dashboard for consistent look:
+     * - light-blue background
+     * - centered cells + header centered
+     * - slightly larger row height
+     */
+    private void styleTable(JTable table) {
+        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+
+        Color lightBlue = new Color(248, 252, 255);
+        table.setBackground(lightBlue);
+        table.setFillsViewportHeight(true);
+        table.setRowHeight(30); // increased spacing
+        table.setGridColor(new Color(230, 230, 230));
+        table.setShowHorizontalLines(false);
+        table.setShowVerticalLines(false);
+
+        // Header background + centered header
+        table.getTableHeader().setBackground(new Color(230, 242, 255));
+        table.getTableHeader().setForeground(new Color(40, 40, 40));
+        DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer();
+        headerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+        table.getTableHeader().setDefaultRenderer(headerRenderer);
+
+        // Selection colors
+        table.setSelectionBackground(new Color(204, 227, 255));
+        table.setSelectionForeground(Color.BLACK);
+
+        // Center-align all cell content by default
+        DefaultTableCellRenderer center = new DefaultTableCellRenderer();
+        center.setHorizontalAlignment(SwingConstants.CENTER);
+        table.setDefaultRenderer(Object.class, center);
+
+        // Make sure viewport background matches page background so table looks like a card
+        // (callers should set scroll.getViewport().setBackground(pageBg) after creating scroll pane)
+    }
+
     // ===========================
     // MAIN FOR TESTING
     // ===========================
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            FlatLightLaf.setup();  // modern look
+            FlatLightLaf.setup();
             new StudentDashboardUI("Student Name");
         });
     }
