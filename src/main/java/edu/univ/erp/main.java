@@ -1,8 +1,10 @@
 package edu.univ.erp;
 
-public class main {
+import javax.swing.SwingUtilities;
+import edu.univ.erp.ui.LoginUI;
+
+public class Main {
     public static void main(String[] args) {
-        // Entry point for the ERP application
-    
-}
+        SwingUtilities.invokeLater(LoginUI::new);
+    }
 }

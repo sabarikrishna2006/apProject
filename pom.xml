@@ -19,6 +19,15 @@
         <maven.compiler.target>11</maven.compiler.target>
     </properties>
 
+    <!-- ✅ dependencies go here -->
+    <dependencies>
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.4</version>
+        </dependency>
+    </dependencies>
+
     <build>
         <sourceDirectory>src/main/java</sourceDirectory>
         <resources>
@@ -39,4 +48,3 @@
         </plugins>
     </build>
 </project>
-

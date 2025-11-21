@@ -38,8 +38,8 @@ create table sections(
     );
 create table enrollments(  
 	enrollment_id varchar(50) primary key,
-	student_id varchar(50) not null,
-	section_id varchar(50) not null,
+	student_id varchar(50) not null unique,
+	section_id varchar(50) not null unique,
 	status ENUM('ENROLLED', 'DROPPED', 'COMPLETED') DEFAULT 'ENROLLED'
       );
       
