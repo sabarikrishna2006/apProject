@@ -1,4 +1,9 @@
 package edu.univ.erp.ui;
+import edu.univ.erp.ui.Student.CourseCatalogPanel;
+import edu.univ.erp.ui.Student.MyRegistrationsPanel;
+import edu.univ.erp.ui.Student.TimetablePanel;
+import edu.univ.erp.ui.Student.GradesPanel;
+
 
 import com.formdev.flatlaf.FlatLightLaf;
 
