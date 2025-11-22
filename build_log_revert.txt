@@ -1,0 +1,129 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Program%20Files/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Error stacktraces are turned on.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< edu.univ.erp:erp-system >-----------------------
+[INFO] Building University ERP System 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ erp-system ---
+[INFO] Deleting C:\Users\mkjai\Downloads\Ap-final-project\AP-project\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ erp-system ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ erp-system ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 37 source files to C:\Users\mkjai\Downloads\Ap-final-project\AP-project\target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,1] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,2] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,3] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[2,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[4,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[5,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[7,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[8,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[9,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[10,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[11,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[12,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[13,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[14,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,2] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,3] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,4] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[190,1] reached end of file while parsing
+[INFO] 18 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.061 s
+[INFO] Finished at: 2025-11-23T03:14:07+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project erp-system: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,1] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,2] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[1,3] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[2,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[4,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[5,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[7,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[8,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[9,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[10,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[11,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[12,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[13,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[14,1] class, interface, or enum expected
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,2] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,3] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[189,4] illegal character: '`'
+[ERROR] /C:/Users/mkjai/Downloads/Ap-final-project/AP-project/src/main/java/edu/univ/erp/ui/Admin/NotificationPanel.java:[190,1] reached end of file while parsing
+[ERROR] -> [Help 1]
+org.apache.maven.lifecycle.LifecycleExecutionException: Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project erp-system: Compilation failure
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:333)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:104)
+    at java.lang.reflect.Method.invoke (Method.java:565)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: org.apache.maven.plugin.compiler.CompilationFailureException: Compilation failure
+    at org.apache.maven.plugin.compiler.AbstractCompilerMojo.execute (AbstractCompilerMojo.java:1220)
+    at org.apache.maven.plugin.compiler.CompilerMojo.execute (CompilerMojo.java:187)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:104)
+    at java.lang.reflect.Method.invoke (Method.java:565)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[ERROR] 
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

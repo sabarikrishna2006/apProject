@@ -104,14 +104,17 @@ public class LoginUI extends JFrame {
         JLabel title = new JLabel("Sign in to your ERP account", SwingConstants.CENTER);
         title.setFont(new Font("Segoe UI Semibold", Font.BOLD, 26));
         title.setForeground(new Color(0, 90, 180));
-        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
         rightPanel.add(title, gbc);
 
         // ===========================
         // Email label + field
         // ===========================
         gbc.gridwidth = 1;
-        gbc.gridy = 1; gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.gridx = 0;
         JLabel emailIcon = new JLabel("\uD83D\uDCE7"); // 📧 emoji
         emailIcon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 18));
         emailIcon.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -122,15 +125,15 @@ public class LoginUI extends JFrame {
         emailField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         emailField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
-                BorderFactory.createEmptyBorder(8, 10, 8, 10)   
-        ));
+                BorderFactory.createEmptyBorder(8, 10, 8, 10)));
         addPlaceholder(emailField, "Enter email");
         rightPanel.add(emailField, gbc);
 
         // ===========================
         // Password field
         // ===========================
-        gbc.gridy = 2; gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.gridx = 0;
         JLabel lockIcon = new JLabel("\uD83D\uDD12"); // 🔒 emoji
         lockIcon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 18));
         lockIcon.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -141,13 +144,13 @@ public class LoginUI extends JFrame {
         passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         passwordField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200)),
-                BorderFactory.createEmptyBorder(8, 10, 8, 10)
-        ));
-        addPasswordPlaceholder(passwordField, "Enter password");   // ✅ ADDED
+                BorderFactory.createEmptyBorder(8, 10, 8, 10)));
+        addPasswordPlaceholder(passwordField, "Enter password"); // ✅ ADDED
         rightPanel.add(passwordField, gbc);
 
         // Forgot password
-        gbc.gridy = 3; gbc.gridx = 1;
+        gbc.gridy = 3;
+        gbc.gridx = 1;
         gbc.anchor = GridBagConstraints.EAST;
         JLabel forgot = new JLabel("<html><a href='#'>Forgot password?</a></html>");
         forgot.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -157,7 +160,9 @@ public class LoginUI extends JFrame {
         // ===========================
         // Continue button
         // ===========================
-        gbc.gridy = 4; gbc.gridx = 0; gbc.gridwidth = 2;
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
         gbc.insets = new Insets(12, 50, 10, 0); // move right 50px
 
         JButton loginBtn = new JButton("CONTINUE");
@@ -168,6 +173,29 @@ public class LoginUI extends JFrame {
         loginBtn.setBorderPainted(false);
         loginBtn.setPreferredSize(new Dimension(200, 40));
         loginBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        loginBtn.addActionListener(e -> {
+            // Dummy login logic for demo
+            String email = emailField.getText();
+            // In a real app, you'd authenticate against DB
+
+            // Fetch student (mock or real)
+            // For now, let's fetch a student by ID 1 or create a dummy one if DB fails
+            edu.univ.erp.service.StudentService service = new edu.univ.erp.service.StudentService();
+            // Assuming user_id 1 exists or we use a mock
+            edu.univ.erp.database.StudentDAO dao = new edu.univ.erp.database.StudentDAO();
+            edu.univ.erp.domain.Student student = dao.getStudentByUserId(1);
+
+            if (student == null) {
+                // Fallback mock if DB is empty or connection fails
+                student = new edu.univ.erp.domain.Student(1, "2023001", "Soumil", "Jain", "soumil@example.com", "CSE",
+                        2);
+            }
+
+            new StudentDashboardUI(student).setVisible(true);
+            dispose();
+        });
+
         rightPanel.add(loginBtn, gbc);
 
         // Footer
@@ -216,7 +244,7 @@ public class LoginUI extends JFrame {
     // Password placeholder helper
     // ===========================
     private void addPasswordPlaceholder(JPasswordField field, String placeholder) {
-        field.setEchoChar((char) 0);  // show text instead of bullets for placeholder
+        field.setEchoChar((char) 0); // show text instead of bullets for placeholder
         field.setText(placeholder);
         field.setForeground(new Color(160, 160, 160));
 

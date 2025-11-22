@@ -1,4 +1,5 @@
 package edu.univ.erp.ui;
+
 import edu.univ.erp.ui.Instructor.MySectionsPanel;
 import edu.univ.erp.ui.Instructor.GradebookPanel;
 import edu.univ.erp.ui.Instructor.StatisticsPanel;
@@ -13,7 +14,7 @@ import java.awt.*;
 
 public class InstructorDashboardUI extends JFrame {
 
-    private final String instructorName;
+    private final edu.univ.erp.domain.Instructor currentInstructor;
 
     // Card layout for center content
     private CardLayout cardLayout;
@@ -28,8 +29,8 @@ public class InstructorDashboardUI extends JFrame {
     private JButton gradebookBtn;
     private JButton statisticsBtn;
 
-    public InstructorDashboardUI(String instructorName) {
-        this.instructorName = instructorName;
+    public InstructorDashboardUI(edu.univ.erp.domain.Instructor instructor) {
+        this.currentInstructor = instructor;
 
         setTitle("Instructor Dashboard - ERP");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -106,8 +107,7 @@ public class InstructorDashboardUI extends JFrame {
                     this,
                     "Do you want to logout?",
                     "Logout",
-                    JOptionPane.YES_NO_OPTION
-            );
+                    JOptionPane.YES_NO_OPTION);
             if (c == JOptionPane.YES_OPTION) {
                 // TODO: go back to LoginUI instead of disposing directly
                 dispose();
@@ -140,8 +140,8 @@ public class InstructorDashboardUI extends JFrame {
 
     private void setSidebarSelectedStyle(JButton btn, boolean selected) {
         if (selected) {
-            btn.setBackground(new Color(230, 242, 255));      // light blue
-            btn.setForeground(new Color(0, 90, 180));         // main blue
+            btn.setBackground(new Color(230, 242, 255)); // light blue
+            btn.setForeground(new Color(0, 90, 180)); // main blue
         } else {
             btn.setBackground(Color.WHITE);
             btn.setForeground(new Color(70, 70, 70));
@@ -149,7 +149,7 @@ public class InstructorDashboardUI extends JFrame {
     }
 
     private void updateSidebarSelection(JButton active) {
-        JButton[] all = {dashboardBtn, mySectionsBtn, gradebookBtn, statisticsBtn};
+        JButton[] all = { dashboardBtn, mySectionsBtn, gradebookBtn, statisticsBtn };
         for (JButton b : all) {
             if (b != null) {
                 setSidebarSelectedStyle(b, b == active);
@@ -193,8 +193,7 @@ public class InstructorDashboardUI extends JFrame {
         searchField.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         searchField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220)),
-                new EmptyBorder(5, 8, 5, 8)
-        ));
+                new EmptyBorder(5, 8, 5, 8)));
         searchField.setText("Search sections, students...");
         searchField.setForeground(new Color(160, 160, 160));
 
@@ -216,12 +215,74 @@ public class InstructorDashboardUI extends JFrame {
             }
         });
 
-        JLabel avatar = new JLabel("👤 " + instructorName);
-        avatar.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        avatar.setForeground(new Color(80, 80, 80));
+        // Profile Button
+        JButton profileBtn = new JButton(String.valueOf(currentInstructor.getFirstName().charAt(0)));
+        profileBtn.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        profileBtn.setForeground(Color.WHITE);
+        profileBtn.setBackground(new Color(0, 120, 255));
+        profileBtn.setFocusPainted(false);
+        profileBtn.setBorderPainted(false);
+        profileBtn.setPreferredSize(new Dimension(36, 36));
+
+        // Make it circular
+        profileBtn.setBorder(new javax.swing.border.LineBorder(new Color(0, 120, 255), 1, true) {
+            @Override
+            public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+                g.setColor(getLineColor());
+                g.drawOval(x, y, width - 1, height - 1);
+            }
+        });
+        profileBtn.setContentAreaFilled(false);
+        profileBtn.setOpaque(false);
+        profileBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                profileBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                profileBtn.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+            }
+        });
+
+        // Custom painting for circular background
+        profileBtn.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(Graphics g, JComponent c) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(0, 120, 255));
+                g2.fillOval(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g2, c);
+                g2.dispose();
+            }
+        });
+
+        // Popup Menu
+        JPopupMenu profileMenu = new JPopupMenu();
+        JMenuItem manageAccount = new JMenuItem("Manage Account");
+        JMenuItem logout = new JMenuItem("Log Out");
+
+        manageAccount.addActionListener(e -> showManageAccountDialog());
+        logout.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to logout?", "Logout",
+                    JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                dispose();
+                // new LoginUI(); // In real app
+            }
+        });
+
+        profileMenu.add(manageAccount);
+        profileMenu.addSeparator();
+        profileMenu.add(logout);
+
+        profileBtn.addActionListener(e -> profileMenu.show(profileBtn, 0, profileBtn.getHeight()));
 
         rightHeader.add(searchField);
-        rightHeader.add(avatar);
+        rightHeader.add(Box.createHorizontalStrut(10));
+        rightHeader.add(profileBtn);
         header.add(rightHeader, BorderLayout.EAST);
 
         main.add(header, BorderLayout.NORTH);
@@ -328,8 +389,7 @@ public class InstructorDashboardUI extends JFrame {
         tableCard.setBackground(Color.WHITE);
         tableCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
-                new EmptyBorder(10, 16, 16, 16)
-        ));
+                new EmptyBorder(10, 16, 16, 16)));
         tableCard.setPreferredSize(new Dimension(0, 300));
 
         JLabel tblTitle = new JLabel("My Active Sections");
@@ -337,14 +397,17 @@ public class InstructorDashboardUI extends JFrame {
         tblTitle.setForeground(new Color(60, 60, 60));
         tableCard.add(tblTitle, BorderLayout.NORTH);
 
-        String[] cols = {"Course", "Section", "Students", "Schedule", "Room"};
+        String[] cols = { "Course", "Section", "Students", "Schedule", "Room" };
         DefaultTableModel model = new DefaultTableModel(cols, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
+            @Override
+            public boolean isCellEditable(int r, int c) {
+                return false;
+            }
         };
 
-        model.addRow(new Object[]{"CSE101 - Intro to Programming", "A1", "28", "Mon 10–11, Wed 10–11", "LT-101"});
-        model.addRow(new Object[]{"CSE205 - Data Structures", "B1", "32", "Tue 9–10, Thu 9–10", "LT-205"});
-        model.addRow(new Object[]{"CSE301 - Algorithms", "A2", "27", "Mon 2–3, Wed 2–3", "LT-301"});
+        model.addRow(new Object[] { "CSE101 - Intro to Programming", "A1", "28", "Mon 10–11, Wed 10–11", "LT-101" });
+        model.addRow(new Object[] { "CSE205 - Data Structures", "B1", "32", "Tue 9–10, Thu 9–10", "LT-205" });
+        model.addRow(new Object[] { "CSE301 - Algorithms", "A2", "27", "Mon 2–3, Wed 2–3", "LT-301" });
 
         JTable table = new JTable(model);
         styleTable(table);
@@ -370,8 +433,7 @@ public class InstructorDashboardUI extends JFrame {
         actionsCard.setBackground(Color.WHITE);
         actionsCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
-                new EmptyBorder(12, 16, 12, 16)
-        ));
+                new EmptyBorder(12, 16, 12, 16)));
         actionsCard.setLayout(new BorderLayout());
 
         JLabel actionsTitle = new JLabel("Quick Actions");
@@ -406,8 +468,7 @@ public class InstructorDashboardUI extends JFrame {
         noticesCard.setBackground(Color.WHITE);
         noticesCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(235, 235, 235)),
-                new EmptyBorder(12, 16, 12, 16)
-        ));
+                new EmptyBorder(12, 16, 12, 16)));
         noticesCard.setLayout(new BorderLayout());
 
         JLabel noticeTitle = new JLabel("Notices");
@@ -446,23 +507,23 @@ public class InstructorDashboardUI extends JFrame {
         btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
     }
 
-    private JPanel createNoticeItem(String title, String tag) {
+    private JPanel createNoticeItem(String title, String message) {
         JPanel item = new JPanel(new BorderLayout());
         item.setBackground(new Color(248, 249, 251));
         item.setBorder(new EmptyBorder(8, 10, 8, 10));
 
         JLabel titleLbl = new JLabel(title);
-        titleLbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        titleLbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
         titleLbl.setForeground(new Color(70, 70, 70));
 
-        JLabel tagLbl = new JLabel(tag);
-        tagLbl.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        tagLbl.setForeground(new Color(0, 90, 180));
+        JLabel msgLbl = new JLabel("<html><body style='width: 180px'>" + message + "</body></html>");
+        msgLbl.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        msgLbl.setForeground(new Color(100, 100, 100));
 
-        item.add(titleLbl, BorderLayout.CENTER);
-        item.add(tagLbl, BorderLayout.SOUTH);
+        item.add(titleLbl, BorderLayout.NORTH);
+        item.add(msgLbl, BorderLayout.CENTER);
 
-        item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 55));
+        // item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 55));
         return item;
     }
 
@@ -495,14 +556,146 @@ public class InstructorDashboardUI extends JFrame {
         table.setDefaultRenderer(Object.class, center);
     }
 
+    private void showManageAccountDialog() {
+        JDialog dialog = new JDialog(this, "Manage Account", true);
+        dialog.setSize(400, 450);
+        dialog.setLocationRelativeTo(this);
+        dialog.setLayout(new BorderLayout());
+
+        JPanel form = new JPanel(new GridBagLayout());
+        form.setBorder(new EmptyBorder(20, 20, 20, 20));
+        form.setBackground(Color.WHITE);
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+        JTextField firstField = new JTextField(currentInstructor.getFirstName(), 20);
+        JTextField lastField = new JTextField(currentInstructor.getLastName(), 20);
+        JTextField emailField = new JTextField(currentInstructor.getEmail(), 20);
+
+        // Password fields
+        JPasswordField oldPassField = new JPasswordField(20);
+        JPasswordField newPassField = new JPasswordField(20);
+
+        form.add(new JLabel("First Name:"), gbc);
+        gbc.gridx = 1;
+        form.add(firstField, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy++;
+        form.add(new JLabel("Last Name:"), gbc);
+        gbc.gridx = 1;
+        form.add(lastField, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy++;
+        form.add(new JLabel("Email:"), gbc);
+        gbc.gridx = 1;
+        form.add(emailField, gbc);
+
+        // Separator for password section
+        gbc.gridx = 0;
+        gbc.gridy++;
+        gbc.gridwidth = 2;
+        form.add(new JSeparator(), gbc);
+        gbc.gridwidth = 1;
+
+        gbc.gridx = 0;
+        gbc.gridy++;
+        form.add(new JLabel("Old Password:"), gbc);
+        gbc.gridx = 1;
+        form.add(oldPassField, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy++;
+        form.add(new JLabel("New Password:"), gbc);
+        gbc.gridx = 1;
+        form.add(newPassField, gbc);
+
+        JPanel btnPanel = new JPanel();
+        JButton saveBtn = new JButton("Save Changes");
+        styleFlatButton(saveBtn);
+
+        JButton changePassBtn = new JButton("Change Password");
+        styleFlatButton(changePassBtn);
+        changePassBtn.setBackground(new Color(255, 140, 0)); // Orange for distinction
+
+        saveBtn.addActionListener(e -> {
+            // Update object
+            String newFirst = firstField.getText().trim();
+            String newLast = lastField.getText().trim();
+            String newEmail = emailField.getText().trim();
+
+            if (newFirst.isEmpty() || newLast.isEmpty()) {
+                JOptionPane.showMessageDialog(dialog, "Name cannot be empty.");
+                return;
+            }
+
+            edu.univ.erp.domain.Instructor updated = new edu.univ.erp.domain.Instructor(
+                    currentInstructor.getUserId(),
+                    newFirst,
+                    newLast,
+                    currentInstructor.getDepartment(),
+                    newEmail);
+
+            edu.univ.erp.service.InstructorService service = new edu.univ.erp.service.InstructorService();
+            boolean success = service.updateInstructor(updated);
+
+            if (success) {
+                // Update current object reference (hacky but works for UI update)
+                currentInstructor.setFirstName(newFirst);
+                currentInstructor.setLastName(newLast);
+                currentInstructor.setEmail(newEmail);
+
+                JOptionPane.showMessageDialog(dialog, "Profile updated successfully!");
+                dialog.dispose();
+            } else {
+                JOptionPane.showMessageDialog(dialog, "Failed to update profile.");
+            }
+        });
+
+        changePassBtn.addActionListener(e -> {
+            String oldPass = new String(oldPassField.getPassword());
+            String newPass = new String(newPassField.getPassword());
+
+            if (oldPass.isEmpty() || newPass.isEmpty()) {
+                JOptionPane.showMessageDialog(dialog, "Please enter both old and new passwords.");
+                return;
+            }
+
+            edu.univ.erp.service.InstructorService service = new edu.univ.erp.service.InstructorService();
+            boolean success = service.changePassword(currentInstructor.getUserId(), oldPass, newPass);
+
+            if (success) {
+                JOptionPane.showMessageDialog(dialog, "Password changed successfully!");
+                oldPassField.setText("");
+                newPassField.setText("");
+            } else {
+                JOptionPane.showMessageDialog(dialog, "Failed to change password. Check old password.");
+            }
+        });
+
+        btnPanel.add(saveBtn);
+        btnPanel.add(Box.createHorizontalStrut(10));
+        btnPanel.add(changePassBtn);
+
+        dialog.add(form, BorderLayout.CENTER);
+        dialog.add(btnPanel, BorderLayout.SOUTH);
+        dialog.setVisible(true);
+    }
+
     // ===========================
     // MAIN FOR TESTING
     // ===========================
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             FlatLightLaf.setup();
-            new InstructorDashboardUI("Dr. Sharma");
+            edu.univ.erp.domain.Instructor mock = new edu.univ.erp.domain.Instructor(
+                    2, "Dr. Sharma", "Verma", "CSE", "sharma@univ.edu");
+            new InstructorDashboardUI(mock);
         });
     }
 }
-

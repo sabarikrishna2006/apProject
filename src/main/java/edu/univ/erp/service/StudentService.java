@@ -70,7 +70,7 @@ public class StudentService {
 
 			// perform insert and update
 			try (PreparedStatement psIns = conn.prepareStatement(insertEnrollment);
-				 PreparedStatement psUpd = conn.prepareStatement(updateSection)) {
+					PreparedStatement psUpd = conn.prepareStatement(updateSection)) {
 				psIns.setInt(1, studentId);
 				psIns.setInt(2, sectionId);
 				psIns.executeUpdate();
@@ -89,7 +89,7 @@ public class StudentService {
 	}
 
 	/**
-	 * Drop a student's enrollment and decrement 
+	 * Drop a student's enrollment and decrement
 	 */
 	public boolean dropSection(int studentId, int sectionId) {
 		if (isMaintenanceMode()) {
@@ -144,8 +144,8 @@ public class StudentService {
 	private boolean isMaintenanceMode() {
 		String query = "SELECT setting_value FROM settings WHERE setting_key = 'maintenance_mode'";
 		try (Connection conn = getConnection();
-			 PreparedStatement stmt = conn.prepareStatement(query);
-			 ResultSet rs = stmt.executeQuery()) {
+				PreparedStatement stmt = conn.prepareStatement(query);
+				ResultSet rs = stmt.executeQuery()) {
 			if (rs.next()) {
 				return "true".equals(rs.getString("setting_value"));
 			}
@@ -156,7 +156,8 @@ public class StudentService {
 	}
 
 	private boolean hasCapacity(int sectionId) {
-		// kept for compatibility but not used by registerForSection (atomic path is preferred)
+		// kept for compatibility but not used by registerForSection (atomic path is
+		// preferred)
 		String query = "SELECT capacity, enrolled_count FROM sections WHERE section_id = ?";
 		try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, sectionId);
@@ -185,6 +186,16 @@ public class StudentService {
 			log.log(Level.WARNING, "isAlreadyEnrolled failed: " + e.getMessage(), e);
 		}
 		return false;
+	}
+
+	public boolean updateStudent(edu.univ.erp.domain.Student student) {
+		edu.univ.erp.database.StudentDAO dao = new edu.univ.erp.database.StudentDAO();
+		return dao.updateStudent(student);
+	}
+
+	public boolean changePassword(int userId, String oldPassword, String newPassword) {
+		edu.univ.erp.auth.AuthService authService = new edu.univ.erp.auth.AuthService();
+		return authService.changePassword(userId, oldPassword, newPassword);
 	}
 
 }

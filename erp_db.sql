@@ -58,6 +58,15 @@ mode_key varchar(50) PRIMARY KEY ,
 value VARCHAR(255) NOT NULl
 );
 
+CREATE TABLE notifications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    message TEXT NOT NULL,
+    recipient_type ENUM('ALL', 'STUDENT', 'INSTRUCTOR') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by VARCHAR(50) -- Admin ID or Name
+);
+
 -- drop database erp_db;-- 
 
 
