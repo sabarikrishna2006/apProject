@@ -1,22 +1,19 @@
 package edu.univ.erp.service;
 
+import edu.univ.erp.database.Connect;
+
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class StudentService {
 	private static final Logger log = Logger.getLogger(StudentService.class.getName());
-	private static final String ERP_DB_URL = "jdbc:mysql://localhost:3306/erp_db";
-	private static final String USER = "root";
-	private static final String PASSWORD = "Sabari_2006";
 
 	private Connection getConnection() throws SQLException {
-		return DriverManager.getConnection(ERP_DB_URL, USER, PASSWORD);
+		return Connect.getInstance().getERPConnection();
 	}
 
 	/**
@@ -34,7 +31,7 @@ public class StudentService {
 		String checkEnrollment = "SELECT 1 FROM enrollments WHERE student_id = ? AND section_id = ? AND status = 'ENROLLED'";
 		String insertEnrollment = "INSERT INTO enrollments (student_id, section_id, status) VALUES (?, ?, 'ENROLLED')";
 		String updateSection = "UPDATE sections SET enrolled_count = enrolled_count + 1 WHERE section_id = ?";
-
+// check for full section and duplicate enrollment within a transaction
 		try (Connection conn = getConnection()) {
 			conn.setAutoCommit(false);
 			try (PreparedStatement psSection = conn.prepareStatement(selectSection)) {

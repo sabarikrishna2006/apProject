@@ -6,12 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudentDAO {
-    private static final String ERP_DB_URL = "jdbc:mysql://localhost:3306/erp_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Sabari_2006";
-
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(ERP_DB_URL, USER, PASSWORD);
+        return Connect.getInstance().getERPConnection();
     }
 
     // Create a new student

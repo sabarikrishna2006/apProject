@@ -12,9 +12,7 @@ public class Enrollment {
     private LocalDateTime droppedDate;
 
     
-    /**
-     * Parameterized constructor to initialize all fields.
-     */
+   
     public Enrollment(int enrollment_id, int student_id, int section_id, status currentStatus,
                       LocalDateTime enrolledDate, LocalDateTime droppedDate) {
         this.enrollment_id = enrollment_id;

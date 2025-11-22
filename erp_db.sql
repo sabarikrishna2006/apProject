@@ -4,7 +4,7 @@ CREATE table students(
 user_id varchar(50)  primary key,
 first_name varchar(50) not null,
 last_name varchar(50) not null,
-roll_no varchar(25) not null,
+roll_no varchar(25) not null unique,
 email varchar (100),
 program varchar(50) ,
 year int not null
@@ -19,8 +19,8 @@ email varchar (100) not null
 );
 
 create table courses(
-	course_id varchar(50) primary key,
-	code varchar(20) unique not null,
+	course_id varchar(50) primary key ,
+	course_code varchar(20) unique not null,
     title varchar(50) not null,
     credits int not null 
     );
@@ -38,8 +38,8 @@ create table sections(
     );
 create table enrollments(  
 	enrollment_id varchar(50) primary key,
-	student_id varchar(50) not null unique,
-	section_id varchar(50) not null unique,
+	student_id varchar(50) not null ,
+	section_id varchar(50) not null,
 	status ENUM('ENROLLED', 'DROPPED', 'COMPLETED') DEFAULT 'ENROLLED'
       );
       
@@ -54,8 +54,8 @@ CREATE TABLE grades (
     
     
 CREATE TABLE settings (
-mode_key varchar(50) PRIMARY KEY ,
-value VARCHAR(255) NOT NULl
+setting_key varchar(50) PRIMARY KEY ,
+setting_value VARCHAR(255) NOT NULl
 );
 
 -- drop database erp_db;-- 

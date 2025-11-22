@@ -20,7 +20,9 @@ public class Student {
         this.program = program;
         this.year = year;
     }
-    
+    public Student(int user_id, String roll_no, String program, int year,String email) {
+        this(user_id, roll_no, "", "", email, program, year);
+    }
     public int getUserId() {
         return user_id;
     }

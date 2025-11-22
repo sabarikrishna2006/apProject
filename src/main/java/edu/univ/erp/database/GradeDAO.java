@@ -1,7 +1,6 @@
 package edu.univ.erp.database;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -10,12 +9,8 @@ import java.util.logging.Logger;
 
 public class GradeDAO {
     private static final Logger logger = Logger.getLogger(GradeDAO.class.getName());
-    private static final String ERP_DB_URL = "jdbc:mysql://localhost:3306/erp_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Sabari_2006";
-
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(ERP_DB_URL, USER, PASSWORD);
+        return Connect.getInstance().getERPConnection();
     }
 
     // Save or update a component score for an enrollment.
