@@ -1,10 +1,10 @@
-package edu.univ.erp.ui;
-import javax.swing.table.JTableHeader;
+package edu.univ.erp.ui.Student;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 import java.awt.*;
 
 public class CourseCatalogPanel extends JPanel {
@@ -20,47 +20,20 @@ public class CourseCatalogPanel extends JPanel {
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(230, 230, 230)),
-                new EmptyBorder(16, 18, 18, 18)
+                new EmptyBorder(20, 20, 20, 20)
         ));
 
-        // Title
+        // Title (matches MyRegistrations style)
         JLabel title = new JLabel("Course Catalog");
-        title.setFont(new Font("Segoe UI Semibold", Font.BOLD, 18));
-        title.setForeground(new Color(50, 50, 50));
+        title.setFont(new Font("Segoe UI Semibold", Font.BOLD, 16));
+        title.setForeground(new Color(60, 60, 60));
+        title.setBorder(new EmptyBorder(0, 0, 4, 0));
 
-        // Filter box
-        JTextField filterField = new JTextField(18);
-        filterField.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        filterField.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(210, 210, 210)),
-                new EmptyBorder(5, 8, 5, 8)
-        ));
-        filterField.setText("Filter by course code or title...");
-        filterField.setForeground(new Color(150, 150, 150));
-
-        filterField.addFocusListener(new java.awt.event.FocusAdapter() {
-            @Override
-            public void focusGained(java.awt.event.FocusEvent e) {
-                if (filterField.getText().equals("Filter by course code or title...")) {
-                    filterField.setText("");
-                    filterField.setForeground(Color.BLACK);
-                }
-            }
-
-            @Override
-            public void focusLost(java.awt.event.FocusEvent e) {
-                if (filterField.getText().isEmpty()) {
-                    filterField.setText("Filter by course code or title...");
-                    filterField.setForeground(new Color(150, 150, 150));
-                }
-            }
-        });
-
+        // Top row only contains the title (consistent with MyRegistrations panel)
         JPanel topRow = new JPanel(new BorderLayout());
         topRow.setOpaque(false);
         topRow.add(title, BorderLayout.WEST);
-        topRow.add(filterField, BorderLayout.EAST);
-        topRow.setBorder(new EmptyBorder(0, 0, 12, 0));
+        topRow.setBorder(new EmptyBorder(0, 0, 16, 0));
 
         card.add(topRow, BorderLayout.NORTH);
 
@@ -83,7 +56,9 @@ public class CourseCatalogPanel extends JPanel {
 
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createEmptyBorder());
-        scroll.getViewport().setBackground(new Color(248, 249, 251));
+        scroll.setViewportBorder(new EmptyBorder(4, 4, 4, 4));
+        // make viewport background match table background for a seamless look
+        scroll.getViewport().setBackground(new Color(248, 252, 255));
 
         card.add(scroll, BorderLayout.CENTER);
 
@@ -117,7 +92,7 @@ public class CourseCatalogPanel extends JPanel {
 
         JPanel bottomRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         bottomRow.setOpaque(false);
-        bottomRow.setBorder(new EmptyBorder(12, 0, 0, 0));
+        bottomRow.setBorder(new EmptyBorder(16, 0, 0, 0));
         bottomRow.add(registerBtn);
 
         card.add(bottomRow, BorderLayout.SOUTH);
@@ -130,35 +105,47 @@ public class CourseCatalogPanel extends JPanel {
      */
     private void styleTable(JTable table) {
 
-        // ----- FONT SETTINGS -----
+        // ----- FONT & ROW HEIGHT -----
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        table.setRowHeight(30);
-    
+        table.setRowHeight(36);
+
         // ----- TABLE BACKGROUND -----
         table.setBackground(new Color(248, 252, 255));       // light blueish white
         table.setGridColor(new Color(230, 230, 230));
         table.setShowVerticalLines(false);
-    
+
         // ----- HEADER STYLING -----
         JTableHeader header = table.getTableHeader();
-        header.setFont(new Font("Segoe UI Semibold", Font.BOLD, 14));  // thicker bold
-        header.setBackground(new Color(220, 235, 255));                 // slightly stronger blue
-        header.setForeground(new Color(30, 30, 30));                    // darker text
+        header.setFont(new Font("Segoe UI Semibold", Font.BOLD, 13));  // bold but consistent size with other panels
+        header.setBackground(new Color(230, 242, 255));               // light blue header (consistent)
+        header.setForeground(new Color(30, 30, 30));
         header.setOpaque(true);
-    
+
         // Center header text
         DefaultTableCellRenderer headerCenter = new DefaultTableCellRenderer();
         headerCenter.setHorizontalAlignment(SwingConstants.CENTER);
+        headerCenter.setBorder(new EmptyBorder(10, 12, 10, 12));
         header.setDefaultRenderer(headerCenter);
-    
-        // ----- CENTER ALIGN ALL CELLS -----
+
+        // ----- CENTER ALIGN ALL CELLS (except Title column keep left alignment) -----
         DefaultTableCellRenderer centerRender = new DefaultTableCellRenderer();
         centerRender.setHorizontalAlignment(SwingConstants.CENTER);
+        centerRender.setBorder(new EmptyBorder(0, 12, 0, 12));
+        // Use a custom renderer so that the "Title" column remains left-aligned for readability
         table.setDefaultRenderer(Object.class, centerRender);
-    
+
+        // Make the Title column left-aligned (column index 1)
+        DefaultTableCellRenderer leftRender = new DefaultTableCellRenderer();
+        leftRender.setHorizontalAlignment(SwingConstants.LEFT);
+        leftRender.setBorder(new EmptyBorder(0, 12, 0, 12));
+        table.getColumnModel().getColumn(1).setCellRenderer(leftRender);
+
         // ----- SELECTION COLOR -----
         table.setSelectionBackground(new Color(204, 227, 255));
         table.setSelectionForeground(Color.BLACK);
+
+        // ----- SOME EXTRA VISUAL TIDYING -----
+        table.setIntercellSpacing(new Dimension(0, 0));
+        table.setFillsViewportHeight(true);
     }
-    
 }
